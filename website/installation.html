@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation · Umbraseek</title>
+<meta name="description" content="Install Umbraseek on Kali, Debian or Ubuntu with an isolated virtual environment and a real health check.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://izynu.github.io/Umbraseek/installation.html">
+<meta property="og:title" content="Installation · Umbraseek">
+<meta property="og:description" content="Install Umbraseek on Kali, Debian or Ubuntu with an isolated virtual environment and a real health check.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://izynu.github.io/Umbraseek/installation.html">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 3v3.2M12 17.8V21M3 12h3.2M17.8 12H21" stroke="currentColor" stroke-width="1.4"/></svg><span>Umbraseek</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="features.html">Features</a>
+      <a href="terminal.html">Terminal</a>
+      <a href="providers.html">Providers</a>
+      <a href="installation.html">Install</a>
+      <a href="docs.html">Docs</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" aria-expanded="false" aria-haspopup="true">More</button>
+        <div class="nav-more-menu">
+          <a href="search.html">Search</a>
+          <a href="topic-intelligence.html">Topic Intelligence</a>
+          <a href="best-finder.html">Best Finder</a>
+          <a href="deep-discovery.html">Deep Discovery</a>
+          <a href="commands.html">Commands</a>
+          <a href="architecture.html">Architecture</a>
+          <a href="security.html">Security</a>
+          <a href="changelog.html">Changelog</a>
+          <a href="contributing.html">Contributing</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </nav>
+    <a class="nav-cta" href="installation.html">Install</a>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Getting started</div>
+      <h1>Install</h1>
+      <p class="lede">The installer creates a self-contained environment, writes an installation manifest, and runs the application health check before claiming success.</p>
+      
+    </section>
+  </div>  <div class="wrap" style="margin-top:3.5rem">
+    
+<div class="glass card">
+<pre><span class="term-dim">$</span> git clone https://github.com/izynu/Umbraseek.git
+<span class="term-dim">$</span> cd Umbraseek
+<span class="term-dim">$</span> ./install.sh</pre>
+      <p style="margin-top:1rem">Then run <code>umbraseek</code>. The picker opens. Choose Search &amp; Scan, then Full Topic Search &amp; Scan, enter a topic, and start.</p>
+    </div>
+  </div>  <div class="wrap" style="margin-top:3.5rem">
+    
+<div class="grid two">
+      <div class="glass card">
+        <h3>Requirements</h3>
+        <ul class="clean">
+          <li>Python 3.10 or newer with venv</li>
+          <li>About 200 MB of free disk space</li>
+          <li>Tor, for onion providers</li>
+          <li>Kali, Debian or Ubuntu tested</li>
+        </ul>
+      </div>
+      <div class="glass card">
+        <h3>Installer options</h3>
+        <table>
+          <tr><td><code>--yes</code></td><td>Accept defaults</td></tr>
+          <tr><td><code>--prefix DIR</code></td><td>Install somewhere else</td></tr>
+          <tr><td><code>--no-tor</code></td><td>Reduce Tor checks to informational</td></tr>
+          <tr><td><code>--plain</code></td><td>No colour or animation</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>  <div class="wrap" style="margin-top:3.5rem">
+    <div class="eyebrow">Properties</div>
+<div class="grid three">
+      <div class="glass card"><h3>Isolated</h3><p style="margin:0">Packages go into a private virtual environment. Nothing is installed globally and no system configuration is changed.</p></div>
+      <div class="glass card"><h3>Idempotent</h3><p style="margin:0">Running it again upgrades in place and preserves your settings and research data.</p></div>
+      <div class="glass card"><h3>Verified</h3><p style="margin:0">The installer runs the application doctor and exits non-zero if a real check fails. It will not announce success over a broken install.</p></div>
+    </div>
+  </div>  <div class="wrap" style="margin-top:3.5rem">
+    
+<div class="glass card">
+      <h3>Maintenance</h3>
+<pre><span class="term-dim">$</span> ./update.sh --check     <span class="term-dim"># is a newer version available</span>
+<span class="term-dim">$</span> ./update.sh             <span class="term-dim"># stage, validate, health check, activate</span>
+<span class="term-dim">$</span> ./update.sh --rollback  <span class="term-dim"># restore the previous application</span>
+
+<span class="term-dim">$</span> ./uninstall.sh --preview
+<span class="term-dim">$</span> ./uninstall.sh
+<span class="term-dim">$</span> ./uninstall.sh --purge-data</pre>
+      <p style="margin-top:1rem">The updater backs up both the application and the database, and rolls back automatically if the new version fails its health check.</p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 3v3.2M12 17.8V21M3 12h3.2M17.8 12H21" stroke="currentColor" stroke-width="1.4"/></svg><span>Umbraseek</span></a>
+        <p style="margin:.8rem 0 0;max-width:32ch">Topic-based search, verified discovery and organized intelligence for OSINT research. Local-first and MIT licensed.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <a href="features.html">Features</a>
+        <a href="terminal.html">Terminal</a>
+        <a href="search.html">Search</a>
+        <a href="providers.html">Providers</a>
+        <a href="commands.html">Commands</a>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <a href="topic-intelligence.html">Topic Intelligence</a>
+        <a href="best-finder.html">Best Finder</a>
+        <a href="deep-discovery.html">Deep Discovery</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="docs.html">Documentation</a>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <a href="installation.html">Installation</a>
+        <a href="security.html">Security</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="contributing.html">Contributing</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>MIT License · Independent software, not affiliated with any provider</span>
+      <span><a href="https://github.com/izynu/Umbraseek">github.com/izynu/Umbraseek</a></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

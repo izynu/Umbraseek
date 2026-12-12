@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive terminal · Umbraseek</title>
+<meta name="description" content="A hierarchical picker with consistent keys at every depth, live stage progress, and a plain-text fallback.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://izynu.github.io/Umbraseek/terminal.html">
+<meta property="og:title" content="Interactive terminal · Umbraseek">
+<meta property="og:description" content="A hierarchical picker with consistent keys at every depth, live stage progress, and a plain-text fallback.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://izynu.github.io/Umbraseek/terminal.html">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 3v3.2M12 17.8V21M3 12h3.2M17.8 12H21" stroke="currentColor" stroke-width="1.4"/></svg><span>Umbraseek</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="features.html">Features</a>
+      <a href="terminal.html">Terminal</a>
+      <a href="providers.html">Providers</a>
+      <a href="installation.html">Install</a>
+      <a href="docs.html">Docs</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" aria-expanded="false" aria-haspopup="true">More</button>
+        <div class="nav-more-menu">
+          <a href="search.html">Search</a>
+          <a href="topic-intelligence.html">Topic Intelligence</a>
+          <a href="best-finder.html">Best Finder</a>
+          <a href="deep-discovery.html">Deep Discovery</a>
+          <a href="commands.html">Commands</a>
+          <a href="architecture.html">Architecture</a>
+          <a href="security.html">Security</a>
+          <a href="changelog.html">Changelog</a>
+          <a href="contributing.html">Contributing</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </nav>
+    <a class="nav-cta" href="installation.html">Install</a>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Interface</div>
+      <h1>A terminal application, not a prompt</h1>
+      <p class="lede">Running umbraseek opens the picker immediately. You choose an area, then a workflow, then the parameters, and you can navigate while a job runs.</p>
+      
+    </section>
+  </div>  <div class="wrap" style="margin-top:3.5rem">
+    
+<div class="glass card" style="padding:0;overflow:hidden">
+<pre style="border:none;border-radius:0;margin:0"><span class="term-dim">Umbraseek › Search &amp; Scan</span>
+
+  ❯  1.  Quick Search &amp; Scan
+     2.  Full Topic Search &amp; Scan
+     3.  Multi-Engine Search &amp; Scan
+     4.  Custom Provider Search &amp; Scan
+     5.  Search, Verify &amp; Categorize
+     6.  Resume Previous Session
+
+<span class="term-dim">  Full Topic Search &amp; Scan</span>
+<span class="term-dim">  The complete pipeline from topic to stored, ranked, verified findings.</span>
+
+<span class="term-cyan">↑↓ move  enter open  / filter  ? help  esc back  q exit</span> <span class="term-dim">· Tor connected</span></pre>
+    </div>
+  </div>  <div class="wrap" style="margin-top:3.5rem">
+    
+<div class="grid two">
+      <div class="glass card">
+        <h3>Keys, identical at every depth</h3>
+        <table>
+          <tr><td><code>up</code> <code>down</code></td><td>Move the highlight</td></tr>
+          <tr><td><code>enter</code></td><td>Open the entry</td></tr>
+          <tr><td><code>1</code>-<code>9</code></td><td>Jump to a numbered entry</td></tr>
+          <tr><td><code>/</code></td><td>Filter the current menu</td></tr>
+          <tr><td><code>?</code></td><td>Contextual help</td></tr>
+          <tr><td><code>esc</code></td><td>Go back one level</td></tr>
+          <tr><td><code>q</code></td><td>Back, or leave at the top level</td></tr>
+          <tr><td><code>ctrl+c</code></td><td>Cancel the running job</td></tr>
+        </table>
+      </div>
+      <div class="glass card">
+        <h3>Live execution</h3>
+        <p>During a run the panel shows the current stage, results as they arrive, verification outcomes, warnings and errors. Every counter is updated from a real event. There are no simulated percentages and no invented estimates.</p>
+        <h3>Where it runs</h3>
+        <p>Tested on Kali Linux, Debian and Ubuntu. Resizes cleanly from narrow to wide terminals. Monochrome theme and <code>NO_COLOR</code> support for terminals where colour is noise.</p>
+      </div>
+    </div>
+  </div>  <div class="wrap" style="margin-top:3.5rem">
+    
+<div class="glass card">
+      <h3>A completed run</h3>
+<pre><span class="term-green">Session complete</span>
+
+topic:        cybersecurity research
+session:      run-20261212-214734-00
+elapsed:      40.7s
+queries sent: 4
+results:      24 unique (0 duplicates removed)
+reachable:    12
+unreachable:  0
+providers:
+  ahmia        done       12 hits
+  tor66        done       12 hits</pre>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 3v3.2M12 17.8V21M3 12h3.2M17.8 12H21" stroke="currentColor" stroke-width="1.4"/></svg><span>Umbraseek</span></a>
+        <p style="margin:.8rem 0 0;max-width:32ch">Topic-based search, verified discovery and organized intelligence for OSINT research. Local-first and MIT licensed.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <a href="features.html">Features</a>
+        <a href="terminal.html">Terminal</a>
+        <a href="search.html">Search</a>
+        <a href="providers.html">Providers</a>
+        <a href="commands.html">Commands</a>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <a href="topic-intelligence.html">Topic Intelligence</a>
+        <a href="best-finder.html">Best Finder</a>
+        <a href="deep-discovery.html">Deep Discovery</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="docs.html">Documentation</a>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <a href="installation.html">Installation</a>
+        <a href="security.html">Security</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="contributing.html">Contributing</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>MIT License · Independent software, not affiliated with any provider</span>
+      <span><a href="https://github.com/izynu/Umbraseek">github.com/izynu/Umbraseek</a></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

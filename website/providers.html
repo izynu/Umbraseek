@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Providers · Umbraseek</title>
+<meta name="description" content="Independent adapters for onion indexes, with measured health and no invented status.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://izynu.github.io/Umbraseek/providers.html">
+<meta property="og:title" content="Providers · Umbraseek">
+<meta property="og:description" content="Independent adapters for onion indexes, with measured health and no invented status.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://izynu.github.io/Umbraseek/providers.html">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 3v3.2M12 17.8V21M3 12h3.2M17.8 12H21" stroke="currentColor" stroke-width="1.4"/></svg><span>Umbraseek</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="features.html">Features</a>
+      <a href="terminal.html">Terminal</a>
+      <a href="providers.html">Providers</a>
+      <a href="installation.html">Install</a>
+      <a href="docs.html">Docs</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" aria-expanded="false" aria-haspopup="true">More</button>
+        <div class="nav-more-menu">
+          <a href="search.html">Search</a>
+          <a href="topic-intelligence.html">Topic Intelligence</a>
+          <a href="best-finder.html">Best Finder</a>
+          <a href="deep-discovery.html">Deep Discovery</a>
+          <a href="commands.html">Commands</a>
+          <a href="architecture.html">Architecture</a>
+          <a href="security.html">Security</a>
+          <a href="changelog.html">Changelog</a>
+          <a href="contributing.html">Contributing</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </nav>
+    <a class="nav-cta" href="installation.html">Install</a>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Sources</div>
+      <h1>Independent adapters, measured health</h1>
+      <p class="lede">A provider is a separate adapter with its own transport and parser. Providers never share internals, and one failing is recorded against that provider alone.</p>
+      
+    </section>
+  </div>  <div class="wrap" style="margin-top:3.5rem">
+    
+<div class="glass card table-scroll" style="padding:0">
+      <table style="margin:0">
+        <tr><th>Provider</th><th>Kind</th><th>Tor</th><th>Status</th><th>Notes</th></tr>
+        <tr><td>Ahmia</td><td>onion index</td><td>required</td><td><span class="status ok">verified working</span></td><td>Full-text search, served from its onion address, uses the per-session form token</td></tr>
+        <tr><td>Tor66</td><td>onion directory</td><td>required</td><td><span class="status ok">verified working</span></td><td>Directory matching on titles and tags, treated as weaker evidence than a full-text hit</td></tr>
+        <tr><td>OnionLand</td><td>onion search</td><td>required</td><td><span class="status ok">verified working</span></td><td>Paid placements filtered out, redirect wrappers resolved without being followed</td></tr>
+      </table>
+    </div>
+  </div>  <div class="wrap" style="margin-top:3.5rem">
+    <div class="eyebrow">Design</div>
+<div class="grid two">
+      <div class="glass card">
+        <h3>Health is an observation</h3>
+        <p>Each provider records a state: operational, degraded, unavailable, disabled or not tested. Checking health performs one real request. A provider that has never been checked says so instead of claiming to be fine.</p>
+      </div>
+      <div class="glass card">
+        <h3>Why so few</h3>
+        <p>Most engines named in older tools are offline or refuse automated access. They are not shipped and quietly failing. The Provider Manager test screen shows exactly what a provider returned so a broken parser is visible.</p>
+      </div>
+    </div>
+  </div>  <div class="wrap" style="margin-top:3.5rem">
+    
+<div class="glass card">
+      <h3>Adding a provider</h3>
+      <p style="margin:0">An adapter subclasses the provider base, declares its metadata and attribution, and raises a specific error when the layout changes rather than returning an empty list. Contributors are asked to include a captured response in the test.</p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 3v3.2M12 17.8V21M3 12h3.2M17.8 12H21" stroke="currentColor" stroke-width="1.4"/></svg><span>Umbraseek</span></a>
+        <p style="margin:.8rem 0 0;max-width:32ch">Topic-based search, verified discovery and organized intelligence for OSINT research. Local-first and MIT licensed.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <a href="features.html">Features</a>
+        <a href="terminal.html">Terminal</a>
+        <a href="search.html">Search</a>
+        <a href="providers.html">Providers</a>
+        <a href="commands.html">Commands</a>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <a href="topic-intelligence.html">Topic Intelligence</a>
+        <a href="best-finder.html">Best Finder</a>
+        <a href="deep-discovery.html">Deep Discovery</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="docs.html">Documentation</a>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <a href="installation.html">Installation</a>
+        <a href="security.html">Security</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="contributing.html">Contributing</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>MIT License · Independent software, not affiliated with any provider</span>
+      <span><a href="https://github.com/izynu/Umbraseek">github.com/izynu/Umbraseek</a></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

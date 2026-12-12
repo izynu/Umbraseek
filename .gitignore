@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+*.egg-info/
+build/
+.DS_Store
+site-packages/
+node_modules/
+.umbraseek/
+*.db
+*.db-wal
+*.db-shm

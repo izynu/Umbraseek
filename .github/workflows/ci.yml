@@ -1,0 +1,71 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: test (python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Run tests
+        run: |
+          pytest -q --junitxml=report.xml
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report-${{ matrix.python }}
+          path: report.xml
+          if-no-files-found: ignore
+
+  lint-scripts:
+    name: shell syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: bash -n on every script
+        run: |
+          set -e
+          for f in install.sh update.sh uninstall.sh scripts/*.sh scripts/lib/*.sh; do
+            bash -n "$f"
+            echo "ok $f"
+          done
+      - name: shellcheck where available
+        run: |
+          if command -v shellcheck >/dev/null; then
+            shellcheck -S warning install.sh update.sh uninstall.sh scripts/*.sh scripts/lib/*.sh || true
+          else
+            echo "shellcheck not installed; skipping"
+          fi
+
+  import-check:
+    name: package imports
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+          python -c "import umbraseek, umbraseek.cli, umbraseek.tui.app, umbraseek.dashboard.api"
+          python -m umbraseek version
+          python -m umbraseek doctor || true

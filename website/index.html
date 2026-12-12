@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic-based search. Verified discovery · Umbraseek</title>
+<meta name="description" content="Umbraseek turns a topic into traceable queries, searches independent onion indexes, validates every address and checks every link. Local-first, MIT licensed.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://izynu.github.io/Umbraseek/index.html">
+<meta property="og:title" content="Topic-based search. Verified discovery · Umbraseek">
+<meta property="og:description" content="Umbraseek turns a topic into traceable queries, searches independent onion indexes, validates every address and checks every link. Local-first, MIT licensed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://izynu.github.io/Umbraseek/index.html">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 3v3.2M12 17.8V21M3 12h3.2M17.8 12H21" stroke="currentColor" stroke-width="1.4"/></svg><span>Umbraseek</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="features.html">Features</a>
+      <a href="terminal.html">Terminal</a>
+      <a href="providers.html">Providers</a>
+      <a href="installation.html">Install</a>
+      <a href="docs.html">Docs</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" aria-expanded="false" aria-haspopup="true">More</button>
+        <div class="nav-more-menu">
+          <a href="search.html">Search</a>
+          <a href="topic-intelligence.html">Topic Intelligence</a>
+          <a href="best-finder.html">Best Finder</a>
+          <a href="deep-discovery.html">Deep Discovery</a>
+          <a href="commands.html">Commands</a>
+          <a href="architecture.html">Architecture</a>
+          <a href="security.html">Security</a>
+          <a href="changelog.html">Changelog</a>
+          <a href="contributing.html">Contributing</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </nav>
+    <a class="nav-cta" href="installation.html">Install</a>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">OSINT research tool</div>
+      <h1>Topic-based search.<br>Verified discovery.</h1>
+      <p class="lede">Give Umbraseek a topic. It builds a traceable set of queries, searches independent onion indexes, removes duplicates, validates every address, checks whether each link answers, and scores relevance with an explanation you can read.</p>
+      <div class="actions">
+        <a class="btn" href="installation.html">Install Umbraseek</a>
+        <a class="btn ghost" href="features.html">See what it does</a>
+      </div>
+    </section>
+  </div>  <div class="wrap">
+    <div class="glass hero-art">
+<pre><span class="term-dim">$</span> umbraseek
+
+<span class="term-cyan">Terminal</span> · main picker
+
+  ❯  1.  Search
+     2.  Scan
+     3.  Search &amp; Scan
+     4.  Topic Intelligence
+     5.  Best Finder
+     6.  Deep Discovery
+     7.  Research Sessions
+     8.  Results &amp; Analysis
+     9.  Export &amp; Reports
+    10.  Provider Manager
+
+<span class="term-dim">↑↓ move   enter open   / filter   ? help   esc back</span></pre>
+    </div>
+  </div>  <div class="wrap" style="margin-top:3.5rem">
+    <div class="eyebrow">Three principles</div>
+<div class="grid three">
+      <div class="glass card">
+        <h3>Traceable queries</h3>
+        <p style="margin:0">Every variation records the rule that produced it: synonym, subtopic, broader concept, technical framing or question form. Nothing appears without a reason.</p>
+      </div>
+      <div class="glass card">
+        <h3>Measured provider health</h3>
+        <p style="margin:0">Each provider is an independent adapter. Health is a recorded observation, not a claim. A failure is attributed to one provider and never interrupts the run.</p>
+      </div>
+      <div class="glass card">
+        <h3>Honest verification</h3>
+        <p style="margin:0">Address validation is local and exact. Availability is one plain request, classified as reachable, timeout, refused, HTTP error or redirect. Reachable is not vetted.</p>
+      </div>
+    </div>
+  </div>  <div class="wrap" style="margin-top:3.5rem">
+    <div class="eyebrow">Scope</div>
+<div class="grid two">
+      <div class="glass card">
+        <h3>What it does</h3>
+        <ul class="clean">
+          <li>Expands a topic into grouped, editable search variations</li>
+          <li>Searches several onion indexes through independent adapters</li>
+          <li>Deduplicates results across queries and providers</li>
+          <li>Validates v3 onion addresses including the SHA3-256 checksum</li>
+          <li>Checks availability with one plain request per URL</li>
+          <li>Ranks relevance and shows every component of the score</li>
+          <li>Stores the whole session in a local SQLite database</li>
+          <li>Exports JSON, CSV, Markdown and self-contained HTML</li>
+        </ul>
+      </div>
+      <div class="glass card">
+        <h3>What it does not do</h3>
+        <ul class="clean">
+          <li>Port scanning, service enumeration or vulnerability probes</li>
+          <li>Authentication bypass or CAPTCHA solving</li>
+          <li>Credential harvesting or account access</li>
+          <li>Deanonymisation or targeting of private individuals</li>
+          <li>Executing page scripts or downloaded files</li>
+          <li>Calling a language model with your topic</li>
+          <li>Sending telemetry anywhere</li>
+          <li>Calling a reachable page safe or trustworthy</li>
+        </ul>
+      </div>
+    </div>
+  </div>  <div class="wrap" style="margin-top:3.5rem">
+    
+<div class="glass card">
+      <h3>One backend, two interfaces</h3>
+      <p>The terminal application and the local web dashboard call the same workflow functions and read the same database. Neither contains search logic of its own, so a run started in one can be inspected in the other.</p>
+      <pre><span class="term-dim">$</span> umbraseek            <span class="term-dim"># hierarchical picker</span>
+<span class="term-dim">$</span> umbraseek dashboard  <span class="term-dim"># http://127.0.0.1:8731</span></pre>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 3v3.2M12 17.8V21M3 12h3.2M17.8 12H21" stroke="currentColor" stroke-width="1.4"/></svg><span>Umbraseek</span></a>
+        <p style="margin:.8rem 0 0;max-width:32ch">Topic-based search, verified discovery and organized intelligence for OSINT research. Local-first and MIT licensed.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <a href="features.html">Features</a>
+        <a href="terminal.html">Terminal</a>
+        <a href="search.html">Search</a>
+        <a href="providers.html">Providers</a>
+        <a href="commands.html">Commands</a>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <a href="topic-intelligence.html">Topic Intelligence</a>
+        <a href="best-finder.html">Best Finder</a>
+        <a href="deep-discovery.html">Deep Discovery</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="docs.html">Documentation</a>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <a href="installation.html">Installation</a>
+        <a href="security.html">Security</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="contributing.html">Contributing</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>MIT License · Independent software, not affiliated with any provider</span>
+      <span><a href="https://github.com/izynu/Umbraseek">github.com/izynu/Umbraseek</a></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

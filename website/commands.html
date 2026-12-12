@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commands · Umbraseek</title>
+<meta name="description" content="The interactive picker is the default. These commands are for automation and scripting.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://izynu.github.io/Umbraseek/commands.html">
+<meta property="og:title" content="Commands · Umbraseek">
+<meta property="og:description" content="The interactive picker is the default. These commands are for automation and scripting.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://izynu.github.io/Umbraseek/commands.html">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 3v3.2M12 17.8V21M3 12h3.2M17.8 12H21" stroke="currentColor" stroke-width="1.4"/></svg><span>Umbraseek</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="features.html">Features</a>
+      <a href="terminal.html">Terminal</a>
+      <a href="providers.html">Providers</a>
+      <a href="installation.html">Install</a>
+      <a href="docs.html">Docs</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" aria-expanded="false" aria-haspopup="true">More</button>
+        <div class="nav-more-menu">
+          <a href="search.html">Search</a>
+          <a href="topic-intelligence.html">Topic Intelligence</a>
+          <a href="best-finder.html">Best Finder</a>
+          <a href="deep-discovery.html">Deep Discovery</a>
+          <a href="commands.html">Commands</a>
+          <a href="architecture.html">Architecture</a>
+          <a href="security.html">Security</a>
+          <a href="changelog.html">Changelog</a>
+          <a href="contributing.html">Contributing</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </nav>
+    <a class="nav-cta" href="installation.html">Install</a>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Reference</div>
+      <h1>Command line</h1>
+      <p class="lede">Running umbraseek with no arguments opens the picker. Everything below is additive.</p>
+      
+    </section>
+  </div>  <div class="wrap" style="margin-top:3.5rem">
+    
+<div class="glass card">
+<pre><span class="term-dim"># interactive</span>
+umbraseek
+umbraseek tui --theme umbraseek-mono
+
+<span class="term-dim"># research</span>
+umbraseek search --topic "cybersecurity research"
+umbraseek search --topic "..." --providers ahmia,tor66 --limit 10 --json
+umbraseek run --topic "cybersecurity research"
+umbraseek finder --topic "cybersecurity research"
+
+<span class="term-dim"># verification</span>
+umbraseek scan --session SESSION_ID
+umbraseek scan --session SESSION_ID --validate-only
+
+<span class="term-dim"># providers</span>
+umbraseek providers
+umbraseek providers --health
+umbraseek providers --test ahmia
+
+<span class="term-dim"># output and maintenance</span>
+umbraseek export --session SESSION_ID --format markdown
+umbraseek dashboard --port 8731
+umbraseek doctor
+umbraseek version
+umbraseek update --check</pre>
+    </div>
+  </div>  <div class="wrap" style="margin-top:3.5rem">
+    
+<div class="grid two">
+      <div class="glass card">
+        <h3>Exit codes</h3>
+        <table>
+          <tr><td><code>0</code></td><td>Success</td></tr>
+          <tr><td><code>1</code></td><td>A check failed or the run did not complete</td></tr>
+          <tr><td><code>2</code></td><td>Invalid arguments or unknown session</td></tr>
+        </table>
+      </div>
+      <div class="glass card">
+        <h3>Environment</h3>
+        <table>
+          <tr><td><code>UMBRASEEK_HOME</code></td><td>Install and data root</td></tr>
+          <tr><td><code>UMBRASEEK_DB</code></td><td>Database path</td></tr>
+          <tr><td><code>NO_COLOR</code></td><td>Force monochrome</td></tr>
+          <tr><td><code>UMBRASEEK_ASCII</code></td><td>ASCII glyphs</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 3v3.2M12 17.8V21M3 12h3.2M17.8 12H21" stroke="currentColor" stroke-width="1.4"/></svg><span>Umbraseek</span></a>
+        <p style="margin:.8rem 0 0;max-width:32ch">Topic-based search, verified discovery and organized intelligence for OSINT research. Local-first and MIT licensed.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <a href="features.html">Features</a>
+        <a href="terminal.html">Terminal</a>
+        <a href="search.html">Search</a>
+        <a href="providers.html">Providers</a>
+        <a href="commands.html">Commands</a>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <a href="topic-intelligence.html">Topic Intelligence</a>
+        <a href="best-finder.html">Best Finder</a>
+        <a href="deep-discovery.html">Deep Discovery</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="docs.html">Documentation</a>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <a href="installation.html">Installation</a>
+        <a href="security.html">Security</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="contributing.html">Contributing</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>MIT License · Independent software, not affiliated with any provider</span>
+      <span><a href="https://github.com/izynu/Umbraseek">github.com/izynu/Umbraseek</a></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

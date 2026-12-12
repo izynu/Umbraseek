@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umbraseek</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 3v3.2M12 17.8V21M3 12h3.2M17.8 12H21" stroke="currentColor" stroke-width="1.4"/></svg>
+    <span>Umbraseek</span>
+  </a>
+  <nav class="nav" id="nav">
+    <a href="#/" data-view="overview">Overview</a>
+    <a href="#/new" data-view="new">New research</a>
+    <a href="#/results" data-view="results">Results</a>
+    <a href="#/providers" data-view="providers">Providers</a>
+    <a href="#/logs" data-view="logs">Logs</a>
+    <a href="#/settings" data-view="settings">Settings</a>
+  </nav>
+  <div class="conn" id="conn"><span class="dot"></span><span id="conn-text">connecting</span></div>
+</header>
+
+<main id="app">
+  <section class="view" id="view-overview">
+    <div class="hero">
+      <h1>Topic-based search. Verified discovery.</h1>
+      <p>Local OSINT research over Tor. Every result carries its source, the query that found it, and a verification state you can audit.</p>
+    </div>
+    <div class="stats" id="stats"></div>
+    <h2>Sessions</h2>
+    <div id="sessions" class="panel"></div>
+  </section>
+
+  <section class="view" id="view-new" hidden>
+    <h1>New research</h1>
+    <form id="search-form" class="form">
+      <label>Topic
+        <input name="topic" id="topic" placeholder="cybersecurity research" required>
+      </label>
+      <div class="row">
+        <button type="button" id="gen-variations" class="secondary">Generate variations</button>
+        <span class="hint" id="variation-hint">optional: leave empty to generate automatically</span>
+      </div>
+      <div id="variation-list" class="variations"></div>
+      <div class="row">
+        <label class="inline">Results per provider
+          <input type="number" name="limit" value="10" min="1" max="100">
+        </label>
+        <label class="inline checkbox"><input type="checkbox" name="verify" checked> Check availability</label>
+      </div>
+      <fieldset>
+        <legend>Providers</legend>
+        <div id="provider-choices" class="choices"></div>
+      </fieldset>
+      <button type="submit" class="primary">Start research</button>
+    </form>
+    <section id="job" class="panel" hidden>
+      <div class="job-head">
+        <strong id="job-title">Job</strong>
+        <span id="job-state" class="badge">running</span>
+        <button id="cancel-job" class="ghost">Cancel</button>
+      </div>
+      <div class="log" id="job-log"></div>
+      <div class="job-foot" id="job-foot"></div>
+    </section>
+  </section>
+
+  <section class="view" id="view-results" hidden>
+    <h1>Results</h1>
+    <div class="row">
+      <select id="session-select"></select>
+      <select id="result-filter">
+        <option value="all">All results</option>
+        <option value="reachable">Reachable</option>
+        <option value="failed">Not reachable</option>
+        <option value="unverified">Unverified</option>
+      </select>
+      <button id="export-json" class="secondary">Export JSON</button>
+    </div>
+    <div id="results" class="panel"></div>
+  </section>
+
+  <section class="view" id="view-providers" hidden>
+    <h1>Providers</h1>
+    <p class="lede">Health is measured, never assumed. A provider that has not been tested is shown as untested.</p>
+    <div id="providers" class="panel"></div>
+  </section>
+
+  <section class="view" id="view-logs" hidden>
+    <h1>Logs</h1>
+    <div id="logs" class="panel mono"></div>
+  </section>
+
+  <section class="view" id="view-settings" hidden>
+    <h1>Settings</h1>
+    <div id="settings" class="panel"></div>
+  </section>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
